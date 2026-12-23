@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEP 2020 Alignment | Digital Electronics</title>
+  <style>
+    :root { --navy:#17365d; --blue:#1769aa; --light:#eef5fb; --ink:#243247; --gold:#f2b544; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Arial,Helvetica,sans-serif; color:var(--ink); background:#f5f8fc; line-height:1.6; }
+    header { background:linear-gradient(120deg,#17365d,#1769aa); color:white; padding:28px 6%; }
+    header h1 { margin:0 0 6px; font-size:clamp(25px,4vw,36px); }
+    header p { margin:0; opacity:.95; }
+    nav { background:#102944; padding:0 6%; display:flex; flex-wrap:wrap; gap:5px; }
+    nav a { color:white; text-decoration:none; padding:13px 16px; display:block; border-bottom:3px solid transparent; }
+    nav a:hover, nav a.active { background:#21486e; border-bottom-color:var(--gold); }
+    main { width:min(1100px,92%); margin:26px auto 50px; }
+    section { background:white; padding:22px 24px; margin:18px 0; border-radius:12px; box-shadow:0 3px 14px #17365d12; }
+    h2 { color:var(--navy); margin-top:0; border-left:5px solid var(--gold); padding-left:12px; }
+    h3 { color:var(--blue); margin-bottom:6px; }
+    .note { background:#fff7e5; border-left:4px solid var(--gold); padding:12px 15px; border-radius:6px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+    .tile { background:var(--light); padding:15px; border-radius:9px; }
+    table { width:100%; border-collapse:collapse; margin-top:12px; }
+    th,td { border:1px solid #d8e1eb; padding:10px; text-align:left; vertical-align:top; }
+    th { background:#e8f0f8; color:var(--navy); }
+    ul { padding-left:22px; }
+    footer { text-align:center; color:#5d6b7b; padding:20px; }
+    .lang { float:right; margin-top:4px; }
+    button { border:1px solid white; background:white; color:var(--navy); padding:7px 12px; border-radius:6px; cursor:pointer; font-weight:bold; }
+    @media(max-width:600px) { nav a { padding:10px; } section { padding:17px; } table { display:block; overflow-x:auto; } .lang { float:none; margin:12px 0 0; } }
+  </style>
+</head>
+<body>
+<header>
+  <div class="lang">
+    <button onclick="setLanguage('en')">English</button>
+    <button onclick="setLanguage('mr')">मराठी</button>
+  </div>
+  <h1 data-en="NEP 2020 Alignment" data-mr="राष्ट्रीय शैक्षणिक धोरण २०२० शी संलग्नता">NEP 2020 Alignment</h1>
+  <p data-en="Digital Electronics | B.Sc. First Year" data-mr="डिजिटल इलेक्ट्रॉनिक्स | बी.एस्सी. प्रथम वर्ष">Digital Electronics | B.Sc. First Year</p>
+</header>
+
+<nav aria-label="Course navigation">
+  <a href="index.html" data-en="Home / Course" data-mr="मुख्यपृष्ठ / अभ्यासक्रम">Home / Course</a>
+  <a href="nep2020.html" class="active" aria-current="page" data-en="NEP 2020 Alignment" data-mr="NEP 2020 संलग्नता">NEP 2020 Alignment</a>
+</nav>
+
+<main>
+  <section>
+    <h2 data-en="1. Introduction" data-mr="१. परिचय">1. Introduction</h2>
+    <p data-en="This page explains how the B.Sc. First Year Digital Electronics course can be aligned with the vision of the National Education Policy (NEP) 2020 through competency-based learning, multidisciplinary connections, experiential learning, creativity, communication and continuous assessment."
+       data-mr="या पृष्ठावर बी.एस्सी. प्रथम वर्षाच्या डिजिटल इलेक्ट्रॉनिक्स अभ्यासक्रमाची राष्ट्रीय शैक्षणिक धोरण २०२० शी सांगड कशी घालता येईल हे स्पष्ट केले आहे. यामध्ये कौशल्याधारित शिक्षण, बहुविद्याशाखीय संबंध, अनुभवाधारित शिक्षण, सर्जनशीलता, संवाद आणि सातत्यपूर्ण मूल्यमापन यांचा समावेश आहे.">
+      This page explains how the B.Sc. First Year Digital Electronics course can be aligned with the vision of the National Education Policy (NEP) 2020 through competency-based learning, multidisciplinary connections, experiential learning, creativity, communication and continuous assessment.
+    </p>
+    <div class="note"><strong>Important:</strong> The audit and outcomes below are illustrative examples. Verify and revise them using your college's approved syllabus, practical list and assessment scheme before official submission.</div>
+  </section>
+
+  <section>
+    <h2 data-en="2. NEP 2020 Course Audit (Illustrative)" data-mr="२. NEP 2020 अभ्यासक्रम परीक्षण (उदाहरण)">2. NEP 2020 Course Audit (Illustrative)</h2>
+    <table>
+      <thead><tr><th>NEP focus area</th><th>Possible course evidence</th><th>Illustrative status</th></tr></thead>
+      <tbody>
+        <tr><td>Conceptual understanding</td><td>Number systems, Boolean algebra and logic gates</td><td>Strong</td></tr>
+        <tr><td>Experiential learning</td><td>Laboratory experiments, circuit construction and testing</td><td>Strong</td></tr>
+        <tr><td>Multidisciplinary learning</td><td>Applications connected with computing, mathematics and environmental monitoring</td><td>Needs strengthening</td></tr>
+        <tr><td>Problem solving and critical thinking</td><td>Logic simplification, circuit analysis and troubleshooting</td><td>Partial</td></tr>
+        <tr><td>Communication and teamwork</td><td>Group practical work, project reports and presentations</td><td>Needs explicit evidence</td></tr>
+        <tr><td>Digital literacy and creativity</td><td>Simulation tools and small design tasks</td><td>Can be expanded</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2 data-en="3. Revised Competency-Based Course Outcomes" data-mr="३. सुधारित कौशल्याधारित अभ्यासक्रम निष्पत्ती">3. Revised Competency-Based Course Outcomes</h2>
+    <div class="grid">
+      <div class="tile"><h3>CO1 – Mathematical competency</h3><p>Apply number systems, Boolean algebra and mathematical reasoning to represent and simplify digital logic expressions.</p></div>
+      <div class="tile"><h3>CO2 – Design competency</h3><p>Design, simulate, construct and test basic combinational logic circuits using appropriate digital tools and laboratory equipment.</p></div>
+      <div class="tile"><h3>CO3 – Multidisciplinary application</h3><p>Relate digital electronics to computing, sensor-based environmental monitoring or energy conservation through a basic application or case study.</p></div>
+      <div class="tile"><h3>CO4 – Analytical competency</h3><p>Analyse the operation of digital circuits, interpret outputs and troubleshoot simple circuit faults systematically.</p></div>
+      <div class="tile"><h3>CO5 – Communication and teamwork</h3><p>Work collaboratively and communicate circuit design, observations and results through a laboratory record or presentation.</p></div>
+      <div class="tile"><h3>CO6 – Digital and creative competency</h3><p>Use a suitable digital simulation tool to explore, verify and improve a basic digital circuit.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-en="4. Multidisciplinary Connections" data-mr="४. बहुविद्याशाखीय संबंध">4. Multidisciplinary Connections</h2>
+    <table>
+      <thead><tr><th>Discipline</th><th>Connection with Digital Electronics</th><th>Suggested activity</th></tr></thead>
+      <tbody>
+        <tr><td>Mathematics</td><td>Binary, hexadecimal, Boolean algebra and logic minimisation</td><td>Solve and compare logic expressions</td></tr>
+        <tr><td>Computer Science</td><td>Digital data representation and logic operations</td><td>Relate logic gates to simple program conditions</td></tr>
+        <tr><td>Physics</td><td>Voltage levels, semiconductor devices and switching</td><td>Observe logic levels and switching behaviour</td></tr>
+        <tr><td>Environmental Science</td><td>Digital systems used in monitoring and control</td><td>Prepare a concept model for a sensor-based monitoring system</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2 data-en="5. Competency-Based Teaching and Assessment" data-mr="५. कौशल्याधारित अध्यापन व मूल्यमापन">5. Competency-Based Teaching and Assessment</h2>
+    <ul>
+      <li>Use demonstrations, problem-solving exercises and peer learning.</li>
+      <li>Conduct practical work involving logic gates, truth tables and circuit verification.</li>
+      <li>Include simulation-based activities where suitable software is available.</li>
+      <li>Assess students through quizzes, practical performance, assignments, project work and oral presentations.</li>
+      <li>Use rubrics to assess circuit functionality, reasoning, accuracy, teamwork and communication.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 data-en="6. Identified Gaps and Action Plan" data-mr="६. आढळलेल्या त्रुटी व कृती आराखडा">6. Identified Gaps and Action Plan</h2>
+    <table>
+      <thead><tr><th>Area to improve</th><th>Proposed action</th><th>Evidence to maintain</th></tr></thead>
+      <tbody>
+        <tr><td>Multidisciplinary activities</td><td>Add one application-based case study linking digital electronics with computing or environmental monitoring.</td><td>Activity sheet, student work and photographs</td></tr>
+        <tr><td>Problem solving</td><td>Include design challenges and circuit fault-finding tasks.</td><td>Worksheets and assessment rubric</td></tr>
+        <tr><td>Digital tools</td><td>Introduce a suitable logic simulator where available.</td><td>Simulation files or screenshots</td></tr>
+        <tr><td>Communication and teamwork</td><td>Arrange small-group practical presentations.</td><td>Presentation rubric and student feedback</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2 data-en="7. Evidence and Review" data-mr="७. पुरावे व पुनरावलोकन">7. Evidence and Review</h2>
+    <p>Maintain the approved syllabus, revised CO mapping, lesson plans, practical records, student assignments, project reports, assessment rubrics, feedback and action-taken reports as evidence. Review the course outcomes and activities periodically through the department's academic process.</p>
+  </section>
+</main>
+
+<footer>Department of Electronics | Digital Electronics | B.Sc. First Year</footer>
+<script>
+function setLanguage(lang) {
+  document.documentElement.lang = lang === 'mr' ? 'mr' : 'en';
+  document.querySelectorAll('[data-en]').forEach(el => {
+    const value = el.getAttribute(lang === 'mr' ? 'data-mr' : 'data-en');
+    if (value) el.textContent = value;
+  });
+}
+</script>
+</body>
+</html>
