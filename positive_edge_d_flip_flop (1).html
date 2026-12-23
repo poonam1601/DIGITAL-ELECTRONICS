@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Positive Edge-Triggered D Flip-Flop | Interactive Learning</title>
+<style>
+:root{--navy:#17365d;--blue:#2463a6;--pale:#eef5fc;--ink:#172333;--muted:#5b6877;--line:#d7e0ea;--green:#147d50;--red:#b42318}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7fa;color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+header{background:var(--navy);color:#fff;padding:25px 18px;text-align:center}
+header h1{margin:0 0 6px;font-size:clamp(1.45rem,3vw,2.1rem)}
+header p{margin:0;color:#e6eef8}
+nav{background:#fff;border-bottom:1px solid var(--line);padding:12px 18px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+nav a{display:inline-block;background:#fff;color:var(--navy);border:1px solid #c8d5e3;border-radius:6px;padding:8px 14px;text-decoration:none;font-weight:700}
+nav a:hover,nav a:focus{background:#edf4fb;outline:2px solid #8ab4df}
+main{max-width:1050px;margin:24px auto;padding:0 16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin:0 0 18px;box-shadow:0 2px 8px #18324b0b}
+h2{color:var(--navy);margin-top:0;font-size:1.3rem}
+h3{color:var(--navy);font-size:1.05rem}
+.goal{border-left:5px solid var(--blue);background:var(--pale);padding:13px 16px;border-radius:6px}
+.sim-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:18px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+button{border:0;border-radius:7px;background:var(--blue);color:white;padding:11px 16px;font-weight:700;cursor:pointer;font-size:.95rem}
+button:hover{filter:brightness(.92)}
+button.secondary{background:#e8eef5;color:var(--navy);border:1px solid #cbd7e4}
+button.reset{background:#a83232}
+button:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
+.status{background:#f7f9fc;border:1px solid var(--line);border-radius:8px;padding:12px;margin-top:12px}
+.state-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.state-box{background:#f8fafc;border:1px solid var(--line);border-radius:8px;text-align:center;padding:12px}
+.state-box strong{display:block;font-size:1.8rem;color:var(--navy)}
+.state-box span{font-size:.85rem;color:var(--muted)}
+.signal{font-size:1.1rem;font-weight:700}
+.signal.high{color:var(--green)} .signal.low{color:var(--muted)}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+th,td{border:1px solid var(--line);padding:9px;text-align:center}
+th{background:#edf3f9;color:var(--navy)}
+.note{color:var(--muted);font-size:.92rem}
+.log{max-height:190px;overflow:auto;padding-left:22px}
+.log li{margin:5px 0}
+.wave-wrap{overflow-x:auto}
+svg{width:100%;min-width:520px;height:auto;background:#fff;border:1px solid var(--line);border-radius:8px}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
+@media(max-width:760px){.sim-grid{grid-template-columns:1fr}.state-row{grid-template-columns:1fr 1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Positive Edge-Triggered D Flip-Flop</h1>
+  <p>Interactive Learning Resource · Part 8 · Day 3</p>
+</header>
+<nav aria-label="Course navigation">
+  <a href="index.html">Home / Course</a>
+  <a href="nep2020_alignment_tab.html">NEP 2020 Alignment</a>
+  <a href="experiential_learning_module.html">Experiential Learning</a>
+  <a href="positive_edge_d_flip_flop.html" aria-current="page">D Flip-Flop Simulation</a>
+</nav>
+<main>
+<section class="card">
+  <h2>Learning goal</h2>
+  <div class="goal">
+    <strong>Learning goal:</strong> Students will explain and demonstrate how a positive edge-triggered D flip-flop samples the D input only at the rising edge (0 → 1) of the clock, stores that value, and holds the output Q until the next rising edge.
+  </div>
+  <p><strong>Learning note:</strong> Use the interactive circuit diagram to change D and toggle CLK between LOW and HIGH. Observe that Q copies D only during the LOW-to-HIGH transition. During the HIGH-to-LOW transition, Q retains its previous value. This activity helps learners distinguish edge-triggered operation from level-triggered operation and understand the memory function of a D flip-flop.</p>
+  <p class="note">Use the controls below as a virtual experiment. Change D while the clock is LOW, then apply a rising clock edge and observe Q. Changing D or lowering the clock does not by itself change the stored output.</p>
+</section>
+
+<section class="card">
+  <h2>Interactive simulation</h2>
+  <div class="sim-grid">
+    <div>
+      <h3>Input controls</h3>
+      <p><strong>Data input D:</strong> <span id="dText" class="signal low" aria-live="polite">0</span></p>
+      <div class="controls">
+        <button id="d0" class="secondary" type="button">Set D = 0</button>
+        <button id="d1" class="secondary" type="button">Set D = 1</button>
+      </div>
+      <p><strong>Clock:</strong> <span id="clkText" class="signal low" aria-live="polite">0 (LOW)</span></p>
+      <div class="controls">
+        <button id="rise" type="button">Apply Rising Edge ↑</button>
+        <button id="fall" class="secondary" type="button">Apply Falling Edge ↓</button>
+      </div>
+      <div class="controls">
+        <button id="pulse" type="button">One Clock Pulse</button>
+        <button id="reset" class="reset" type="button">Reset Q = 0</button>
+      </div>
+      <div class="status" id="message" role="status" aria-live="polite">Ready. Set D, then apply a rising clock edge.</div>
+    </div>
+    <div>
+      <h3>Flip-flop output</h3>
+      <div class="state-row">
+        <div class="state-box"><span>Input D</span><strong id="dValue">0</strong></div>
+        <div class="state-box"><span>Output Q</span><strong id="qValue">0</strong></div>
+        <div class="state-box"><span>Complement Q̅</span><strong id="qbValue">1</strong></div>
+      </div>
+      <p class="note">Q changes only on a rising clock edge (or when Reset is pressed). Q̅ is the complement of Q.</p>
+      <div class="wave-wrap">
+        <svg viewBox="0 0 600 190" role="img" aria-label="Simplified current signal levels for D, CLK, Q and Q bar">
+          <text x="12" y="29" font-size="13" fill="#17365d">D</text>
+          <text x="12" y="72" font-size="13" fill="#17365d">CLK</text>
+          <text x="12" y="115" font-size="13" fill="#17365d">Q</text>
+          <text x="12" y="158" font-size="13" fill="#17365d">Q̅</text>
+          <line x1="55" y1="22" x2="585" y2="22" stroke="#e0e6ed"/>
+          <line x1="55" y1="65" x2="585" y2="65" stroke="#e0e6ed"/>
+          <line x1="55" y1="108" x2="585" y2="108" stroke="#e0e6ed"/>
+          <line x1="55" y1="151" x2="585" y2="151" stroke="#e0e6ed"/>
+          <path id="dWave" d="M55 35 H585" fill="none" stroke="#2463a6" stroke-width="3"/>
+          <path id="clkWave" d="M55 78 H585" fill="none" stroke="#9a5b13" stroke-width="3"/>
+          <path id="qWave" d="M55 121 H585" fill="none" stroke="#147d50" stroke-width="3"/>
+          <path id="qbWave" d="M55 164 H585" fill="none" stroke="#8b4aa5" stroke-width="3"/>
+          <text x="570" y="184" font-size="10" text-anchor="end" fill="#5b6877">Current level</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <h3>Event log</h3>
+  <ol id="eventLog" class="log"><li>Initial state: D = 0, CLK = 0, Q = 0.</li></ol>
+</section>
+
+
+<section class="card">
+  <h2>Interactive logic diagram – apply inputs here</h2>
+  <p>Click the D input switch to select 0 or 1. Click the clock control repeatedly to change CLK from LOW to HIGH and HIGH to LOW. Q captures D only when CLK changes from LOW to HIGH.</p>
+  <div class="wave-wrap">
+    <svg viewBox="0 0 760 360" role="img" aria-label="Interactive positive edge-triggered D flip-flop diagram with clickable data and clock input controls">
+      <rect x="250" y="55" width="270" height="220" rx="8" fill="#f7fbff" stroke="#17365d" stroke-width="3"/>
+      <text x="385" y="88" font-size="20" font-weight="bold" text-anchor="middle" fill="#17365d">D FLIP-FLOP</text>
+      <line x1="105" y1="135" x2="250" y2="135" stroke="#2463a6" stroke-width="3"/>
+      <text x="95" y="125" font-size="19" font-weight="bold" text-anchor="end" fill="#2463a6">D</text>
+      <text x="270" y="128" font-size="14" fill="#17365d">DATA</text>
+      <line x1="105" y1="225" x2="250" y2="225" stroke="#9a5b13" stroke-width="3"/>
+      <text x="95" y="215" font-size="19" font-weight="bold" text-anchor="end" fill="#9a5b13">CLK</text>
+      <polygon points="250,215 250,235 268,225" fill="none" stroke="#9a5b13" stroke-width="3"/>
+      <text x="280" y="220" font-size="13" fill="#17365d">CLOCK</text>
+      <line x1="520" y1="135" x2="655" y2="135" stroke="#147d50" stroke-width="3"/>
+      <text x="670" y="142" font-size="19" font-weight="bold" fill="#147d50">Q</text>
+      <line x1="520" y1="225" x2="655" y2="225" stroke="#8b4aa5" stroke-width="3"/>
+      <text x="670" y="232" font-size="19" font-weight="bold" fill="#8b4aa5">Q̅</text>
+      <text x="385" y="170" font-size="15" text-anchor="middle" fill="#17365d">Stores D at ↑ CLK</text>
+      <text x="385" y="194" font-size="13" text-anchor="middle" fill="#5b6877">Q̅ = NOT Q</text>
+
+      <g id="diagramDControl" role="button" tabindex="0" aria-label="Toggle D input">
+        <rect x="28" y="103" width="62" height="58" rx="8" fill="#eaf2fb" stroke="#2463a6" stroke-width="2"/>
+        <text x="59" y="126" text-anchor="middle" font-size="12" fill="#17365d">SET D</text>
+        <text id="diagramDValue" x="59" y="150" text-anchor="middle" font-size="21" font-weight="bold" fill="#2463a6">0</text>
+      </g>
+      <g id="diagramClockControl" role="button" tabindex="0" aria-label="Apply rising clock edge">
+        <rect x="28" y="194" width="62" height="62" rx="8" fill="#fff4e5" stroke="#9a5b13" stroke-width="2"/>
+        <text x="59" y="218" text-anchor="middle" font-size="11" fill="#78450d">CLOCK</text>
+        <text id="diagramClockValue" x="59" y="243" text-anchor="middle" font-size="18" font-weight="bold" fill="#9a5b13">0</text>
+      </g>
+      <rect x="550" y="105" width="72" height="58" rx="8" fill="#eaf7f0" stroke="#147d50" stroke-width="2"/>
+      <text x="586" y="124" font-size="11" text-anchor="middle" fill="#145c3d">OUTPUT Q</text>
+      <text id="diagramQValue" x="586" y="151" font-size="22" font-weight="bold" text-anchor="middle" fill="#147d50">0</text>
+      <rect x="550" y="195" width="72" height="58" rx="8" fill="#f5edf8" stroke="#8b4aa5" stroke-width="2"/>
+      <text x="586" y="214" font-size="11" text-anchor="middle" fill="#67347d">OUTPUT Q̅</text>
+      <text id="diagramQBValue" x="586" y="241" font-size="22" font-weight="bold" text-anchor="middle" fill="#8b4aa5">1</text>
+      <text x="385" y="315" font-size="14" text-anchor="middle" fill="#5b6877">Click CLOCK repeatedly to toggle LOW ↔ HIGH.</text>
+      <text x="385" y="337" font-size="12" text-anchor="middle" fill="#5b6877">Only the LOW → HIGH transition captures D.</text>
+    </svg>
+  </div>
+  <div class="status" id="diagramMessage" role="status" aria-live="polite">Diagram ready. Click SET D to change the input, then click CLOCK.</div>
+  <p class="note"><strong>Try this:</strong> Set D = 1 and click CLOCK once (CLK becomes HIGH); Q becomes 1. Click CLOCK again (CLK becomes LOW); Q remains 1. Set D = 0 while CLK is LOW, then click CLOCK to make CLK HIGH; Q becomes 0.</p>
+</section>
+
+<section class="card">
+  <h2>How it works</h2>
+  <ol>
+    <li>Set the data input D to 0 or 1.</li>
+    <li>Keep the clock LOW while changing D. The output Q should remain unchanged.</li>
+    <li>Apply the rising edge (0 → 1). The flip-flop copies the current D value to Q.</li>
+    <li>Change D or apply a falling edge. Q holds its previously stored value.</li>
+    <li>Apply another rising edge to sample the new D value.</li>
+  </ol>
+  <h3>Characteristic table</h3>
+  <table>
+    <thead><tr><th>Clock event</th><th>D</th><th>Next state Q(t+1)</th><th>Action</th></tr></thead>
+    <tbody>
+      <tr><td>Rising edge ↑</td><td>0</td><td>0</td><td>Store 0</td></tr>
+      <tr><td>Rising edge ↑</td><td>1</td><td>1</td><td>Store 1</td></tr>
+      <tr><td>No rising edge</td><td>X</td><td>Q(t)</td><td>Hold previous state</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Characteristic equation:</strong> Q(t+1) = D at the active rising clock edge.</p>
+  <p class="note">X means either 0 or 1. This is an idealized educational model; real devices have setup-time, hold-time and propagation-delay requirements.</p>
+</section>
+
+<section class="card">
+  <h2>Check your understanding</h2>
+  <ol>
+    <li>When does a positive edge-triggered D flip-flop capture its input?</li>
+    <li>If D changes from 0 to 1 while CLK remains HIGH, does Q immediately change?</li>
+    <li>What is Q̅ when Q = 1?</li>
+  </ol>
+  <details>
+    <summary><strong>Show answers</strong></summary>
+    <ol>
+      <li>At the rising edge of the clock (0 → 1).</li>
+      <li>No. Q holds the value captured at the rising edge until the next active edge.</li>
+      <li>Q̅ = 0.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer>Digital Electronics · Interactive virtual experiment · Positive edge-triggered D flip-flop</footer>
+<script>
+let D=0, CLK=0, Q=0;
+const $=id=>document.getElementById(id);
+function addLog(s){const li=document.createElement('li');li.textContent=s;$('eventLog').prepend(li);}
+function render(){
+  $('dText').textContent=D;$('dValue').textContent=D;
+  $('clkText').textContent=CLK?'1 (HIGH)':'0 (LOW)';
+  $('clkText').className='signal '+(CLK?'high':'low');
+  $('qValue').textContent=Q;$('qbValue').textContent=1-Q;
+  $('dWave').setAttribute('d',D?'M55 22 H585':'M55 35 H585');
+  $('clkWave').setAttribute('d',CLK?'M55 65 H585':'M55 78 H585');
+  $('qWave').setAttribute('d',Q?'M55 108 H585':'M55 121 H585');
+  $('qbWave').setAttribute('d',Q?'M55 164 H585':'M55 151 H585');
+}
+function setD(v){D=v;render();$('message').textContent='D is now '+D+'. Q remains '+Q+' until the next rising clock edge.';addLog('D set to '+D+'; Q holds '+Q+'.');}
+function rising(){
+  if(CLK===1){$('message').textContent='Clock is already HIGH. Apply a falling edge before the next rising edge.';return;}
+  CLK=1;Q=D;render();$('message').textContent='Rising edge detected: Q captures D = '+D+'.';addLog('Rising edge: D = '+D+' captured; Q = '+Q+'.');
+}
+function falling(){
+  if(CLK===0){$('message').textContent='Clock is already LOW.';return;}
+  CLK=0;render();$('message').textContent='Falling edge: no data is captured. Q holds '+Q+'.';addLog('Falling edge: Q holds '+Q+'.');
+}
+$('d0').addEventListener('click',()=>setD(0));
+$('d1').addEventListener('click',()=>setD(1));
+$('rise').addEventListener('click',rising);
+$('fall').addEventListener('click',falling);
+$('pulse').addEventListener('click',()=>{if(CLK===1)falling();rising();falling();});
+$('reset').addEventListener('click',()=>{D=0;CLK=0;Q=0;render();$('message').textContent='Reset applied: D = 0, CLK = 0 and Q = 0.';addLog('Reset applied; Q = 0.');});
+
+function syncDiagram(){
+  const d=$('diagramDValue'), c=$('diagramClockValue'), q=$('diagramQValue'), qb=$('diagramQBValue');
+  if(d)d.textContent=D;
+  if(c)c.textContent=CLK;
+  if(q)q.textContent=Q;
+  if(qb)qb.textContent=1-Q;
+}
+const diagramD=$('diagramDControl');
+const diagramClock=$('diagramClockControl');
+function activateDiagramD(){setD(D?0:1);$('diagramMessage').textContent='Diagram input D changed to '+D+'. Apply a clock rising edge to store it.';syncDiagram();}
+function activateDiagramClock(){
+  if(CLK===0){
+    rising();
+    $('diagramMessage').textContent='CLK changed LOW → HIGH (positive edge). D = '+D+' was captured, so Q = '+Q+'.';
+  } else {
+    falling();
+    $('diagramMessage').textContent='CLK changed HIGH → LOW (negative edge). No data was captured; Q holds '+Q+'.';
+  }
+  syncDiagram();
+}
+diagramD.addEventListener('click',activateDiagramD);
+diagramD.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activateDiagramD();}});
+diagramClock.addEventListener('click',activateDiagramClock);
+diagramClock.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activateDiagramClock();}});
+const originalRender=render;
+render=function(){originalRender();syncDiagram();};
+render();
+</script>
+</body>
+</html>
