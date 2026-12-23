@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiential Learning Module | Sequential Circuits</title>
+<style>
+:root{--navy:#17365d;--blue:#1769aa;--pale:#eef5fb;--gold:#f2b544;--ink:#263445;--green:#18794e}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;line-height:1.6;color:var(--ink);background:#f4f7fb}
+header{background:linear-gradient(120deg,#17365d,#1769aa);color:#fff;padding:30px max(5%,calc((100% - 1100px)/2))}
+header h1{margin:0 0 5px;font-size:clamp(25px,4vw,36px)}
+header p{margin:0}
+nav{background:#ffffff;padding:0 max(4%,calc((100% - 1100px)/2));display:flex;flex-wrap:wrap;border-bottom:1px solid #d9e1ea}
+nav a{color:#17365d;background:#ffffff;text-decoration:none;padding:13px 16px;border-bottom:3px solid transparent}
+nav a:hover,nav a.active{color:#17365d;background:#ffffff;border-bottom-color:var(--gold)}
+main{width:min(1100px,92%);margin:25px auto 50px}
+section{background:#fff;margin:18px 0;padding:22px 24px;border-radius:12px;box-shadow:0 3px 14px #17365d12}
+h2{color:var(--navy);border-left:5px solid var(--gold);padding-left:12px;margin-top:0}
+h3{color:var(--blue);margin-bottom:6px}
+.note{background:#fff7e5;border-left:4px solid var(--gold);padding:12px 15px;border-radius:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+.tile{background:var(--pale);padding:14px;border-radius:9px}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid #d8e1eb;padding:9px;text-align:left;vertical-align:top}
+th{background:#e8f0f8;color:var(--navy)}
+pre{background:#14283e;color:#f5f8fc;padding:15px;border-radius:8px;overflow:auto}
+code{font-family:Consolas,monospace}
+.question{border:1px solid #dce5ef;border-radius:9px;padding:14px;margin:13px 0}
+.question p{margin:0 0 8px}
+.option{display:block;margin:7px 0;padding:7px 9px;background:#f7f9fc;border-radius:6px;cursor:pointer}
+.option input{margin-right:8px}
+button{background:var(--blue);color:#fff;border:0;padding:11px 17px;border-radius:7px;font-weight:bold;cursor:pointer}
+button:hover{background:var(--navy)}
+#result{margin-top:15px;padding:13px;border-radius:8px;background:var(--pale);font-weight:bold;display:none}
+.small{font-size:.92em;color:#5b6877}
+footer{text-align:center;color:#607080;padding:20px}
+@media(max-width:600px){section{padding:17px}nav a{padding:10px 11px}table{display:block;overflow-x:auto}}
+</style>
+</head>
+<body>
+<header>
+<h1>Experiential Learning Module – Day 3</h1>
+<p>Digital Electronics | B.Sc. First Year | Sequential Circuits</p>
+</header>
+<nav aria-label="Course navigation">
+<a href="index.html">Home / Course</a>
+<a href="nep2020_alignment_tab.html">NEP 2020 Alignment</a>
+<a class="active" href="experiential_learning.html" aria-current="page">Experiential Learning</a>
+</nav>
+<main>
+<section>
+<h2>1. Activity Overview</h2>
+<div class="grid">
+<div class="tile"><strong>Teaching case</strong><br>Digital Security Lock Using a Sequential Circuit</div>
+<div class="tile"><strong>Core concept</strong><br>Moore finite state machine and sequence detection</div>
+<div class="tile"><strong>Suggested duration</strong><br>2–3 hours</div>
+<div class="tile"><strong>Learning approach</strong><br>Case study, group work, simulation and quiz</div>
+</div>
+<p>This experiential learning activity asks students to design a digital security lock that detects the serial binary sequence <strong>1011</strong>. Students use state-based reasoning to understand how a sequential circuit remembers previously received bits.</p>
+<div class="note"><strong>Teacher note:</strong> This is a teaching example. Adapt the activity, component availability and assessment to the approved syllabus and laboratory facilities.</div>
+</section>
+
+<section>
+<h2>2. Learning Objectives and Course Outcomes</h2>
+<table>
+<tr><th>CO</th><th>Course outcome focus</th><th>Evidence in this activity</th></tr>
+<tr><td>CO1</td><td>Mathematical and computational competency</td><td>Binary state assignment and state encoding</td></tr>
+<tr><td>CO2</td><td>Sequential circuit design competency</td><td>FSM, state table and flip-flop circuit design</td></tr>
+<tr><td>CO3</td><td>Multidisciplinary application</td><td>Electronic access-control application</td></tr>
+<tr><td>CO4</td><td>Analysis and troubleshooting</td><td>State-transition analysis and testing</td></tr>
+<tr><td>CO5</td><td>Communication and teamwork</td><td>Group discussion and presentation</td></tr>
+<tr><td>CO6</td><td>Digital simulation and creativity</td><td>Simulation and circuit verification</td></tr>
+</table>
+</section>
+
+<section>
+<h2>3. AI-Generated Teaching Case</h2>
+<h3>Case title: Design of a Digital Security Lock Using a Sequential Circuit</h3>
+<p><strong>Background:</strong> Colleges, laboratories and offices use electronic access-control systems to restrict entry. Consider a digital lock that accepts one binary digit at a time and unlocks only after detecting the sequence <strong>1011</strong>.</p>
+<p><strong>Problem statement:</strong> Design a sequential circuit that detects the serial input sequence 1011. The circuit must remember previously received bits, activate output Z = 1 when the complete sequence is detected, and keep Z = 0 otherwise. The design should support overlapping sequence detection.</p>
+<h3>Technical requirements</h3>
+<ul>
+<li>Use one serial binary input X and a clock signal.</li>
+<li>Use flip-flops to store the current state.</li>
+<li>Prepare a state diagram and state transition table.</li>
+<li>Derive the next-state logic and output logic.</li>
+<li>Test valid and invalid input sequences.</li>
+<li>Use an LED or simulator output to indicate successful detection.</li>
+</ul>
+</section>
+
+<section>
+<h2>4. Sequential Circuit Concept</h2>
+<p>A sequential circuit has memory. Its behaviour depends on the present input and the stored present state. In a synchronous sequential circuit, a clock signal controls when the state registers update.</p>
+<table>
+<tr><th>Combinational circuit</th><th>Sequential circuit</th></tr>
+<tr><td>No stored state in the basic model</td><td>Uses memory elements to store state</td></tr>
+<tr><td>Output depends on present inputs</td><td>Output depends on present state and, depending on the design, present inputs</td></tr>
+<tr><td>Example: adder</td><td>Example: counter or sequence detector</td></tr>
+</table>
+<p><strong>Basic structure:</strong> Input → Next-state logic → Flip-flops (state memory) → Output logic.</p>
+</section>
+
+<section>
+<h2>5. Moore FSM for Sequence 1011</h2>
+<p>Use five states. Each state records how much of the target sequence has been matched. The table below supports overlapping detection.</p>
+<table>
+<tr><th>State</th><th>Meaning</th><th>Output Z</th></tr>
+<tr><td>S0</td><td>No matching prefix detected</td><td>0</td></tr>
+<tr><td>S1</td><td>Detected 1</td><td>0</td></tr>
+<tr><td>S2</td><td>Detected 10</td><td>0</td></tr>
+<tr><td>S3</td><td>Detected 101</td><td>0</td></tr>
+<tr><td>S4</td><td>Detected 1011</td><td>1</td></tr>
+</table>
+<h3>State transition table</h3>
+<table>
+<tr><th>Present state</th><th>Input X = 0</th><th>Input X = 1</th><th>Output Z</th></tr>
+<tr><td>S0</td><td>S0</td><td>S1</td><td>0</td></tr>
+<tr><td>S1</td><td>S2</td><td>S1</td><td>0</td></tr>
+<tr><td>S2</td><td>S0</td><td>S3</td><td>0</td></tr>
+<tr><td>S3</td><td>S2</td><td>S4</td><td>0</td></tr>
+<tr><td>S4</td><td>S2</td><td>S1</td><td>1</td></tr>
+</table>
+<p class="small">In this Moore machine, output Z is 1 while the machine is in S4. The next transition retains the longest suffix that is also a prefix of 1011, allowing subsequent overlapping matches.</p>
+<h3>Example state assignment</h3>
+<table>
+<tr><th>State</th><th>Q2 Q1 Q0</th></tr>
+<tr><td>S0</td><td>000</td></tr><tr><td>S1</td><td>001</td></tr><tr><td>S2</td><td>010</td></tr><tr><td>S3</td><td>011</td></tr><tr><td>S4</td><td>100</td></tr>
+</table>
+<p>Three flip-flops are sufficient for five states because 2³ = 8. Students should derive the D-input equations from the assigned state table before implementing the circuit.</p>
+</section>
+
+<section>
+<h2>6. Student Group Activity</h2>
+<table>
+<tr><th>Group member</th><th>Responsibility</th></tr>
+<tr><td>Student 1</td><td>Understand the problem and input sequence</td></tr>
+<tr><td>Student 2</td><td>Prepare the state diagram</td></tr>
+<tr><td>Student 3</td><td>Prepare the state transition table</td></tr>
+<tr><td>Student 4</td><td>Design the flip-flop and logic circuit</td></tr>
+<tr><td>Student 5</td><td>Test and present the circuit</td></tr>
+</table>
+<h3>Discussion questions</h3>
+<ol>
+<li>Why is a sequential circuit required for a digital security lock?</li>
+<li>What is the difference between a Moore and a Mealy machine?</li>
+<li>Why are flip-flops used in a sequence detector?</li>
+<li>What is the function of the clock signal?</li>
+<li>What happens if an incorrect bit is entered?</li>
+<li>Why is reset necessary in a sequential circuit?</li>
+<li>What is meant by overlapping sequence detection?</li>
+<li>How can this design be used in an electronic door lock?</li>
+</ol>
+</section>
+
+<section>
+<h2>7. Simulation and Practical Testing</h2>
+<ol>
+<li>Open <a href="https://circuitverse.org/" target="_blank" rel="noopener">CircuitVerse</a> or <a href="https://github.com/logisim-evolution/logisim-evolution" target="_blank" rel="noopener">Logisim Evolution</a>.</li>
+<li>Create the five-state FSM using the transition table.</li>
+<li>Assign three state bits and implement next-state logic.</li>
+<li>Connect a clock and reset input.</li>
+<li>Connect output Z to an LED or logic probe.</li>
+<li>Apply valid and invalid bit streams and record the output.</li>
+</ol>
+<table>
+<tr><th>Input stream</th><th>Expected result</th></tr>
+<tr><td>1011</td><td>Sequence detected</td></tr>
+<tr><td>1001</td><td>Not detected</td></tr>
+<tr><td>1111</td><td>Not detected</td></tr>
+<tr><td>1010</td><td>Not detected</td></tr>
+<tr><td>11011</td><td>Detected at the final four bits</td></tr>
+<tr><td>1011011</td><td>Detected more than once</td></tr>
+</table>
+</section>
+
+<section>
+<h2>8. Gamified Quiz – Sequential Circuit Challenge</h2>
+<p>Answer all ten questions. Each correct answer earns one point. Questions are tagged with the related course outcome (CO). Select <strong>Submit Quiz</strong> to see your score and feedback.</p>
+<table>
+<tr><th>Question</th><th>Linked CO</th><th>Competency assessed</th></tr>
+<tr><td>1</td><td>CO1</td><td>Binary state encoding and mathematical reasoning</td></tr>
+<tr><td>2, 3, 5</td><td>CO2</td><td>Flip-flop, sequence and clock concepts</td></tr>
+<tr><td>6</td><td>CO3</td><td>Application of sequential circuits in security</td></tr>
+<tr><td>4, 8</td><td>CO4</td><td>State-output analysis, design verification and troubleshooting</td></tr>
+<tr><td>7</td><td>CO5</td><td>Teamwork and technical communication</td></tr>
+<tr><td>10</td><td>CO6</td><td>Digital simulation and verification</td></tr>
+</table>
+<form id="quizForm">
+<div class="question" data-answer="B" data-co="CO1">
+<p><strong>1. [CO1]</strong> How many flip-flops are required to represent five states using binary encoding?</p>
+<label class="option"><input type="radio" name="q1" value="A"> A. 2 flip-flops</label>
+<label class="option"><input type="radio" name="q1" value="B"> B. 3 flip-flops</label>
+<label class="option"><input type="radio" name="q1" value="C"> C. 4 flip-flops</label>
+<label class="option"><input type="radio" name="q1" value="D"> D. 5 flip-flops</label>
+<p class="small" data-feedback="Three flip-flops provide 2³ = 8 possible states, enough to represent five states."></p>
+</div>
+<div class="question" data-answer="C" data-co="CO2">
+<p><strong>2. [CO2]</strong> Which component is commonly used to store one bit in a synchronous sequential circuit?</p>
+<label class="option"><input type="radio" name="q2" value="A"> A. AND gate</label>
+<label class="option"><input type="radio" name="q2" value="B"> B. OR gate</label>
+<label class="option"><input type="radio" name="q2" value="C"> C. D flip-flop</label>
+<label class="option"><input type="radio" name="q2" value="D"> D. NOT gate</label>
+<p class="small" data-feedback="A D flip-flop stores one bit and updates it at its active clock edge."></p>
+</div>
+<div class="question" data-answer="B" data-co="CO2">
+<p><strong>3. [CO2]</strong> Which binary sequence must the security lock detect?</p>
+<label class="option"><input type="radio" name="q3" value="A"> A. 1101</label>
+<label class="option"><input type="radio" name="q3" value="B"> B. 1011</label>
+<label class="option"><input type="radio" name="q3" value="C"> C. 1001</label>
+<label class="option"><input type="radio" name="q3" value="D"> D. 1110</label>
+<p class="small" data-feedback="The target sequence specified in the case study is 1011."></p>
+</div>
+<div class="question" data-answer="B" data-co="CO4">
+<p><strong>4. [CO4]</strong> What is the Moore output in detection state S4?</p>
+<label class="option"><input type="radio" name="q4" value="A"> A. 0</label>
+<label class="option"><input type="radio" name="q4" value="B"> B. 1</label>
+<label class="option"><input type="radio" name="q4" value="C"> C. Undefined</label>
+<label class="option"><input type="radio" name="q4" value="D"> D. High impedance</label>
+<p class="small" data-feedback="S4 is the detection state, so its Moore output is Z = 1."></p>
+</div>
+<div class="question" data-answer="A" data-co="CO2">
+<p><strong>5. [CO2]</strong> What is the purpose of the clock in a synchronous sequential circuit?</p>
+<label class="option"><input type="radio" name="q5" value="A"> A. Synchronise state changes</label>
+<label class="option"><input type="radio" name="q5" value="B"> B. Permanently store input</label>
+<label class="option"><input type="radio" name="q5" value="C"> C. Replace all logic gates</label>
+<label class="option"><input type="radio" name="q5" value="D"> D. Remove the reset function</label>
+<p class="small" data-feedback="The clock provides timing events that control when the state registers update."></p>
+</div>
+<div class="question" data-answer="A" data-co="CO3">
+<p><strong>6. [CO3]</strong> Which real-life application is represented by the teaching case?</p>
+<label class="option"><input type="radio" name="q6" value="A"> A. Electronic access control</label>
+<label class="option"><input type="radio" name="q6" value="B"> B. Analogue audio amplification</label>
+<label class="option"><input type="radio" name="q6" value="C"> C. Mechanical gear rotation</label>
+<label class="option"><input type="radio" name="q6" value="D"> D. Passive temperature measurement</label>
+<p class="small" data-feedback="A sequence detector can recognise a valid code for an electronic access-control system."></p>
+</div>
+<div class="question" data-answer="B" data-co="CO5">
+<p><strong>7. [CO5]</strong> Which activity best demonstrates teamwork and technical communication during the sequence-detector project?</p>
+<label class="option"><input type="radio" name="q7" value="A"> A. One student completes every task without discussion</label>
+<label class="option"><input type="radio" name="q7" value="B"> B. Students divide tasks and jointly explain the design</label>
+<label class="option"><input type="radio" name="q7" value="C"> C. Students avoid sharing their observations</label>
+<label class="option"><input type="radio" name="q7" value="D"> D. The group submits an unexplained circuit diagram</label>
+<p class="small" data-feedback="Sharing responsibilities and presenting the design together demonstrates teamwork and technical communication."></p>
+</div>
+<div class="question" data-answer="ABD" data-co="CO2, CO4">
+<p><strong>8. [CO2, CO4]</strong> Which are important steps in designing and testing a sequence detector? Select all that apply.</p>
+<label class="option"><input type="checkbox" name="q8" value="A"> A. Prepare a state diagram</label>
+<label class="option"><input type="checkbox" name="q8" value="B"> B. Prepare a state transition table</label>
+<label class="option"><input type="checkbox" name="q8" value="C"> C. Ignore the present state</label>
+<label class="option"><input type="checkbox" name="q8" value="D"> D. Test input sequences</label>
+<p class="small" data-feedback="A, B and D are required design or verification activities. The present state must not be ignored."></p>
+</div>
+<div class="question" data-answer="true" data-co="CO2">
+<p><strong>9. [CO2]</strong> A sequential circuit can use previously stored information to determine its output.</p>
+<label class="option"><input type="radio" name="q9" value="true"> True</label>
+<label class="option"><input type="radio" name="q9" value="false"> False</label>
+<p class="small" data-feedback="Sequential circuits use stored state along with present inputs to determine their behaviour."></p>
+</div>
+<div class="question" data-answer="true" data-co="CO6">
+<p><strong>10. [CO6]</strong> A digital logic simulator can help verify a sequential circuit before physical hardware construction.</p>
+<label class="option"><input type="radio" name="q10" value="true"> True</label>
+<label class="option"><input type="radio" name="q10" value="false"> False</label>
+<p class="small" data-feedback="Simulation can test state transitions and outputs before the hardware is built."></p>
+</div>
+<button type="button" onclick="gradeQuiz()">Submit Quiz</button>
+<button type="reset" onclick="resetQuiz()" style="background:#607080;margin-left:6px">Try Again</button>
+<div id="result" role="status" aria-live="polite"></div>
+</form>
+</section>
+
+<section>
+<h2>9. Assessment Scheme</h2>
+<table>
+<tr><th>Assessment component</th><th>Marks</th></tr>
+<tr><td>Understanding the problem</td><td>5</td></tr>
+<tr><td>State diagram</td><td>5</td></tr>
+<tr><td>State transition table</td><td>5</td></tr>
+<tr><td>Circuit design</td><td>5</td></tr>
+<tr><td>Practical testing</td><td>5</td></tr>
+<tr><td>Group presentation</td><td>5</td></tr>
+<tr><th>Total</th><th>30</th></tr>
+</table>
+</section>
+
+<section>
+<h2>10. Evidence to Maintain</h2>
+<ul>
+<li>AI prompt and AI-generated teaching case.</li>
+<li>Problem statement and discussion questions.</li>
+<li>Student state diagrams and transition tables.</li>
+<li>Logic circuit design and simulation screenshots.</li>
+<li>Photographs of group activity and presentations.</li>
+<li>Quiz scores, CO mapping and assessment records.</li>
+<li>Student feedback and teacher reflection.</li>
+</ul>
+</section>
+
+<section>
+<h2>11. Conclusion</h2>
+<p>The experiential learning activity on sequential circuits helps students understand memory elements, clocked operation and finite state machines through a practical digital security lock problem. The case study, group work, simulation and quiz encourage conceptual understanding, mathematical reasoning, problem-solving, teamwork and digital competencies.</p>
+</section>
+</main>
+<footer>Department of Electronics | Digital Electronics – B.Sc. First Year</footer>
+<script>
+function gradeQuiz(){
+  const questions=[...document.querySelectorAll('.question')];
+  let score=0;
+  questions.forEach(q=>{
+    const expected=q.dataset.answer.split('');
+    let selected=[];
+    q.querySelectorAll('input:checked').forEach(i=>selected.push(i.value));
+    selected.sort();
+    const correct=expected.slice().sort();
+    const isCorrect=selected.length===correct.length && selected.every((v,i)=>v===correct[i]);
+    if(isCorrect) score++;
+    const fb=q.querySelector('[data-feedback]');
+    fb.textContent=(isCorrect?'✓ Correct. ':'✗ Review: ')+fb.dataset.feedback;
+    fb.style.color=isCorrect?'#18794e':'#a33';
+  });
+  const result=document.getElementById('result');
+  result.style.display='block';
+  result.textContent=`Your score: ${score} / ${questions.length}. ${score>=8?'Excellent work!':score>=5?'Good effort. Review the explanations and try again.':'Keep practising the state table and flip-flop concepts, then try again.'}`;
+}
+function resetQuiz(){
+  document.querySelectorAll('[data-feedback]').forEach(p=>{p.textContent='';p.style.color='';});
+  const r=document.getElementById('result');r.style.display='none';r.textContent='';
+}
+</script>
+</body>
+</html>
